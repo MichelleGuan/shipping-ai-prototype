@@ -94,13 +94,13 @@ const SectionOperational = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-gray-50">
           <div className="col-span-1 p-8 bg-gradient-to-br from-blue-50/30 to-white">
             <span className="bg-[#00243D] text-white px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">头条</span>
-            <h3 className="text-xl font-light text-[#00243D] my-3 leading-snug hover:text-[#42B0D5] cursor-pointer transition-colors" onClick={() => navigate(`/news/${filteredNews[0]?.id}`)}>{filteredNews[0]?.title || "未找到新闻"}</h3>
+            <h3 className="text-xl font-light text-[#00243D] my-3 leading-snug hover:text-[#42B0D5] cursor-pointer transition-colors" onClick={() => navigate(`/news`)}>{filteredNews[0]?.title || "未找到新闻"}</h3>
             <p className="text-sm text-gray-500 line-clamp-4 mb-6 font-light">{filteredNews[0]?.content}</p>
-            {filteredNews[0] && <button onClick={() => navigate(`/news/${filteredNews[0]?.id}`)} className="text-xs font-bold text-[#42B0D5] hover:text-[#00243D] flex items-center gap-1 uppercase">阅读全文 <ArrowRight size={12} /></button>}
+            {filteredNews[0] && <button onClick={() => navigate(`/news`)} className="text-xs font-bold text-[#42B0D5] hover:text-[#00243D] flex items-center gap-1 uppercase">阅读全文 <ArrowRight size={12} /></button>}
           </div>
           <div className="col-span-1 lg:col-span-2 max-h-[280px] overflow-y-auto custom-scrollbar p-2">
             {filteredNews.slice(1).map((item) => (
-              <div key={item.id} onClick={() => navigate(`/news/${item.id}`)} className="p-4 hover:bg-gray-50 rounded-lg transition-all cursor-pointer group mx-2 my-1 flex justify-between">
+              <div key={item.id} onClick={() => navigate(`/news`)} className="p-4 hover:bg-gray-50 rounded-lg transition-all cursor-pointer group mx-2 my-1 flex justify-between">
                 <div className="flex gap-3 items-center">
                   <span className={`w-1.5 h-1.5 rounded-full ${item.level === "高危" ? "bg-red-500" : item.level === "中等" ? "bg-orange-400" : "bg-green-400"}`}></span>
                   <span className="text-sm text-gray-700 group-hover:text-[#42B0D5] transition-colors">{item.title}</span>
